@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+}
+
+img {
+  width: 400px;
+  height: 250px;
+  border-radius: 10px;
+}
+</style>
+
+<body>
+
+<h2>Image Slider</h2>
+
+<img id="slider" src="https://picsum.photos/id/1015/400/250">
+
+<br><br>
+
+<button onclick="prev()">Previous</button>
+<button onclick="next()">Next</button>
+
+<hr>
+
+<h2>Joke</h2>
+
+<p id="joke">Click button</p>
+
+<button onclick="getJoke()">Get Joke</button>
+
+<script>
+let images = [
+  "https://picsum.photos/id/1015/400/250",
+  "https://picsum.photos/id/1016/400/250",
+  "https://picsum.photos/id/1018/400/250"
+];
+
+let index = 0;
+
+function next() {
+  index = (index + 1) % images.length;
+  document.getElementById("slider").src = images[index];
+}
+
+function prev() {
+  index = (index - 1 + images.length) % images.length;
+  document.getElementById("slider").src = images[index];
+}
+
+function getJoke() {
+  document.getElementById("joke").innerText =
+    "Why don't scientists trust atoms? Because they make up everything!";
+}
+</script>
+
+</body>
+</html>
